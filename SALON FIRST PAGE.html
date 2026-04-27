@@ -1,0 +1,1567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+     <meta charset="UTF-8" />
+     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+     <script src="https://cdn.tailwindcss.com">    </script>
+
+     <!-- Luxury Fonts -->
+     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Montserrat:wght@300;400;600&display=swap"    rel="stylesheet">
+
+     <title>Barberz Premium</title>
+
+
+     <style>
+    @keyframes fadeUp {
+      0% { opacity: 0; transform: translateY(40px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .animate-fadeUp {
+      animation: fadeUp 1s ease forwards;
+    }
+
+    .delay-1 { animation-delay: 0.3s; }
+    .delay-2 { animation-delay: 0.7s; }
+  </style>
+  <script>
+const data = [
+  {
+    img: "https://randomuser.me/api/portraits/men/32.jpg",
+    title: "“An amazing service”",
+    desc: "Lorem ipsum dolor sit amet consectetur adipisicing elit. Excellent experience overall.",
+    name: "John Carter",
+    role: "VP of Marketing"
+  },
+  {
+    img: "https://randomuser.me/api/portraits/women/44.jpg",
+    title: "“Highly recommended”",
+    desc: "Very professional and quick service. I loved everything about it.",
+    name: "Sophie Moore",
+    role: "Designer at Google"
+  },
+  {
+    img: "https://randomuser.me/api/portraits/men/55.jpg",
+    title: "“Top quality work”",
+    desc: "Best experience I've had in a long time. Totally worth it.",
+    name: "Matt Cannon",
+    role: "Developer at YouTube"
+  }
+];
+
+let index = 0;
+
+function updateUI() {
+  document.getElementById("image").src = data[index].img;
+  document.getElementById("title").innerText = data[index].title;
+  document.getElementById("desc").innerText = data[index].desc;
+  document.getElementById("name").innerText = data[index].name;
+  document.getElementById("role").innerText = data[index].role;
+
+  document.querySelectorAll(".user").forEach((el,i)=>{
+    el.classList.toggle("active-user", i === index);
+  });
+}
+
+function next() {
+  index = (index + 1) % data.length;
+  updateUI();
+}
+
+function prev() {
+  index = (index - 1 + data.length) % data.length;
+  updateUI();
+}
+
+function setUser(i) {
+  index = i;
+  updateUI();
+}
+</script>
+
+<style>
+@keyframes fadeUp {
+  0% {opacity:0; transform:translateY(40px);}
+  100% {opacity:1; transform:translateY(0);}
+}
+.animate-fadeUp { animation: fadeUp 1s ease forwards; }
+
+.active-user {
+  border-bottom: 2px solid red;
+}
+</style>
+</head>
+
+<body class="bg-black text-white font-[Montserrat]">
+
+  <!-- NAVBAR -->
+  <header id="navbar" class="fixed top-0 w-full z-50 transition-all duration-300">
+
+      <nav class="flex items-center justify-between px-8 py-6">
+
+          <h1 class="relative text-2xl font-bold text-red-500 transition duration-300 cursor-pointer after:content-[''] after:absolute     after:left-0 after:-bottom-1 after:h-[2px] after:w-full after:bg-red-500 after:scale-x-0 after:origin-left     after:transition-transform after:duration-300 hover:text-white hover:after:scale-x-100">
+            
+               BARBERZ
+    
+          </h1>
+         
+      <ul class="hidden md:flex gap-8 text-sm">
+
+        <li><a href="#" class="nav-link relative text-red-500 transition duration-300 after:content-[''] after:absolute after:left-0 after:-bottom-1 after:h-[2px] after:w-full after:bg-red-500 after:scale-x-0 after:origin-left after:transition-transform after:duration-300 hover:text-red-500 hover:after:scale-x-100">Home</a></li>
+        <li><a href="file:///C:/Users/HomePC/Desktop/hair%20salon/ABOUT.html" class="nav-link relative text-white transition duration-300 after:content-[''] after:absolute after:left-0 after:-bottom-1 after:h-[2px] after:w-full after:bg-red-500 after:scale-x-0 after:origin-left after:transition-transform after:duration-300 hover:text-red-500 hover:after:scale-x-100">About</a></li>
+        <li><a href="file:///C:/Users/HomePC/Desktop/hair%20salon/S2%20SALON.html" class="nav-link relative text-white transition duration-300 after:content-[''] after:absolute after:left-0 after:-bottom-1 after:h-[2px] after:w-full after:bg-red-500 after:scale-x-0 after:origin-left after:transition-transform after:duration-300 hover:text-red-500 hover:after:scale-x-100">Services</a></li>
+        <li><a href="file:///C:/Users/HomePC/Desktop/hair%20salon/S3%20SALON.html" class="nav-link relative text-white transition duration-300 after:content-[''] after:absolute after:left-0 after:-bottom-1 after:h-[2px] after:w-full after:bg-red-500 after:scale-x-0 after:origin-left after:transition-transform after:duration-300 hover:text-red-500 hover:after:scale-x-100">Styles</a></li>
+
+      </ul>
+
+                         <button id="menu-btn" class="md:hidden text-2xl">☰</button>
+                       </nav>
+
+    <!-- MOBILE MENU -->
+    <div id="mobile-menu" class="hidden flex-col bg-black text-center py-6 space-y-4 md:hidden">
+
+      <a href="">Home</a>
+      <a href="file:///C:/Users/HomePC/Desktop/hair%20salon/ABOUT.html">About</a>
+      <a href="file:///C:/Users/HomePC/Desktop/hair%20salon/S2%20SALON.html">Services</a>
+      <a href="file:///C:/Users/HomePC/Desktop/hair%20salon/S3%20SALON.html">style</a>
+    </div>
+             
+  </header>
+  
+
+
+  <!-- HERO SECTION -->
+  <section class="h-screen overflow-hidden relative">
+
+    <!-- PARALLAX BG -->
+    <div id="hero-bg"
+      class="absolute inset-0 bg-cover bg-center scale-110 transition-transform duration-700"
+      style="background-image: url('https://images.unsplash.com/photo-1585747860715-2ba37e788b70');">
+    </div>
+
+    <!-- OVERLAY -->
+    <div class="absolute inset-0 bg-black/70"></div>
+
+    <!-- CONTENT -->
+    <div class="relative z-10 flex flex-col items-center justify-center text-center h-full px-4 fade-in opacity-0 translate-y-10 transition-all duration-1000">
+
+      <div class="flex items-center justify-center gap-3 mb-4">
+        <span class="w-8 h-[2px] bg-red-500"></span>
+        <p class="text-sm tracking-widest text-gray-300">
+          Your Style, Our Expertise
+        </p>
+        <span class="w-8 h-[2px] bg-red-500"></span>
+      </div>
+
+      <h1 class="font-[Playfair_Display] text-4xl md:text-6xl font-bold leading-tight max-w-3xl">
+        Experience the Art of Precision Grooming
+      </h1>
+
+      <p class="mt-6 text-gray-300 max-w-xl">
+        Welcome to Barberz, where classic tradition meets contemporary style.
+        Our team of skilled barbers is dedicated to providing top-notch grooming services.
+      </p>
+
+      <button class="mt-8 relative overflow-hidden border border-white px-6 py-3 tracking-widest uppercase group">
+        <span class="learn-text relative z-10 transition duration-300 group-hover:opacity-0">Learn More</span>
+        <span class="absolute inset-0 bg-red-500 translate-y-full group-hover:translate-y-0 transition duration-300"></span>
+        <span class="absolute inset-0 flex items-center justify-center text-white opacity-0 group-hover:opacity-100 transition duration-300">About Us</span>
+      </button>
+
+    </div>
+  </section>
+
+
+  <!-- EXTRA SECTION (for scroll animation demo) -->
+  <section class="py-20 px-6 text-center fade-in opacity-0 translate-y-10 transition-all duration-1000">
+    <h2 class="font-[Playfair_Display] text-3xl mb-4">Our Services</h2>
+    <p class="text-gray-400 max-w-xl mx-auto">
+      From classic cuts to modern styles, we deliver premium grooming experiences.
+    </p>
+
+ 
+
+
+  
+<section class="max-w-7xl mx-auto px-6 py-20 grid md:grid-cols-2 gap-10 items-center">
+
+  <!-- IMAGE -->
+  <div class="relative group">
+    
+    <!-- Image -->
+    <img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70"
+      class="w-full h-[500px] object-cover opacity-0 translate-y-10 transition-all duration-1000 delay-200 animate-fadeInUp"
+    />
+
+    <!-- White Border -->
+    <div class="absolute inset-0 border-2 border-white 
+      scale-110 opacity-0 
+      transition-all duration-700 delay-[1200ms] 
+      animate-borderReveal">
+    </div>
+
+  </div>
+
+  <!-- TEXT -->
+  <div class="space-y-6">
+
+    <!-- About -->
+    <div class="flex items-center gap-3 opacity-0 translate-y-6 transition-all duration-700 delay-300 animate-fadeInUp">
+      <div class="w-10 h-[2px] bg-red-500 
+        scale-x-0 origin-left 
+        animate-lineGrow delay-700"></div>
+      <span class="uppercase tracking-widest text-sm">About Us</span>
+    </div>
+
+    <!-- Title -->
+    <h1 class="text-4xl md:text-5xl font-bold leading-tight opacity-0 translate-y-6 transition-all duration-700 delay-500 animate-fadeInUp">
+      Mastering the Art of Grooming
+    </h1>
+
+    <!-- Paragraph -->
+    <p class="text-gray-400 opacity-0 translate-y-6 transition-all duration-700 delay-700 animate-fadeInUp">
+      Barberz was established with a vision to redefine the grooming experience for modern gentlemen.
+      Founded in 2020, we set out to create a space where top-notch skill and a welcoming atmosphere converge.
+      Our journey began with a commitment to excellence and a passion for the timeless craft of barbering.
+    </p>
+
+    <!-- CONTACT BUTTON -->
+    <div class="mt-6 opacity-0 translate-y-6 transition-all duration-700 delay-900 animate-fadeInUp">
+      <a href="#"
+           class="relative inline-block px-6 py-3 border-b border-white overflow-hidden group">
+         
+           <!-- background hover -->
+           <span class="absolute inset-0 bg-white translate-y-full group-hover:translate-y-0 transition duration-500"></span>
+         
+           <!-- Contact Now (HIDES on hover) -->
+                    <span class="relative z-10 block transition duration-300 group-hover:opacity-0 group-hover:-translate-y-2">
+             Contact Now
+           </span>
+         
+           <!-- Mail Us (SHOWS on hover) -->
+           <span class="absolute inset-0 flex items-center justify-center text-black opacity-0 translate-y-2 group-hover:opacity-100          group-hover:translate-y-0 transition duration-300">
+                    </span>
+         
+      </a>
+    </div>
+
+  </div>
+
+</section> 
+</section>
+
+
+             <!-- EXTR             A SECTION (for scroll animation demo) -->
+               <section class="py-20 px-6 text-center fade-in opacity-0 translate-y-10 transition-all duration-1000">
+                 
+              
+             
+                                               
+<!-- ANIMATIONS -->
+<style>
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fadeInUp {
+  animation: fadeInUp 1s forwards;
+}
+
+@keyframes borderReveal {
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-borderReveal {
+  animation: borderReveal 0.7s forwards;
+}
+
+@keyframes lineGrow {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.animate-lineGrow {
+  animation: lineGrow 0.6s forwards;
+}
+</style>
+
+  <!-- SCRIPTS -->
+  <script>
+    // Sticky Navbar
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        navbar.classList.add('bg-black', 'shadow-lg');
+      } else {
+        navbar.classList.remove('bg-black', 'shadow-lg');
+      }
+    });
+
+    // Mobile Menu
+    const menuBtn = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    menuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    // Fade-in Animation
+    const faders = document.querySelectorAll('.fade-in');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+
+        entry.target.classList.remove('opacity-0', 'translate-y-10');
+        entry.target.classList.add('opacity-100', 'translate-y-0');
+      });
+    }, { threshold: 0.2 });
+
+    faders.forEach(el => observer.observe(el));
+
+    // Parallax Effect
+    const heroBg = document.getElementById('hero-bg');
+
+    window.addEventListener('scroll', () => {
+      let offset = window.scrollY;
+      heroBg.style.transform = `scale(1.1) translateY(${offset * 0.3}px)`;
+    });
+  </script>
+
+<section class="bg-black text-white  min-h-screen md:h-screen overflow-hidden relative">
+  <div class="max-w-6xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8">
+
+    <!-- BOX 1 -->
+    <div class="counter-box opacity-0 translate-y-10 border border-white p-10 text-center transition hover:-translate-y-2 hover:shadow-[0_0_20px_rgba(255,255,255,0.2)] mt-8">
+      <div class="content">
+        <h2 class="text-5xl font-bold flex justify-center gap-1">
+          <span class="count" data-target="450">0</span>
+          <span class="highlight opacity-0 scale-75 text-red-500">+</span>
+        </h2>
+        <p class="mt-4 text-gray-300">Styles Created</p>
+      </div>
+    </div>
+
+    <!-- BOX 2 (CONTENT UP) -->
+    <div class="counter-box opacity-0 translate-y-10 border border-white p-10 text-center transition hover:-translate-y-2 hover:shadow-[0_0_20px_rgba(255,255,255,0.2)] mb-8">
+      <div class="content -translate-y-6">
+        <h2 class="text-5xl font-bold flex justify-center gap-1">
+          <span class="count" data-target="1000">0</span>
+          <span class="highlight opacity-0 scale-75 text-red-500">M</span>
+        </h2>
+        <p class="mt-4 text-gray-300">Professional Barbers</p>
+      </div>
+    </div>
+
+    <!-- BOX 3 -->
+    <div class="counter-box opacity-0 translate-y-10 border border-white p-10 text-center transition hover:-translate-y-2 hover:shadow-[0_0_20px_rgba(255,255,255,0.2)] mt-8">
+      <div class="content">
+        <h2 class="text-5xl font-bold flex justify-center gap-1">
+          <span class="count" data-target="10">0</span>
+          <span class="highlight opacity-0 scale-75 text-red-500">Y</span>
+        </h2>
+        <p class="mt-4 text-gray-300">Years of Excellence</p>
+      </div>
+    </div>
+
+    <!-- BOX 4 (CONTENT UP) -->
+    <div class="counter-box opacity-0 translate-y-10 border border-white p-10 text-center transition hover:-translate-y-2 hover:shadow-[0_0_20px_rgba(255,255,255,0.2)] mb-8">
+      <div class="content -translate-y-6">
+        <h2 class="text-5xl font-bold flex justify-center gap-1">
+          <span class="count" data-target="300">0</span>
+          <span class="highlight opacity-0 scale-75 text-red-500">+</span>
+        </h2>
+        <p class="mt-4 text-gray-300">Clients Served</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+</section>
+
+
+
+
+
+                                    
+                                    <!-- ANIMATIONS -->
+<style>
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fadeInUp {
+  animation: fadeInUp 1s forwards;
+}
+
+@keyframes borderReveal {
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-borderReveal {
+  animation: borderReveal 0.7s forwards;
+}
+
+@keyframes lineGrow {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.animate-lineGrow {
+  animation: lineGrow 0.6s forwards;
+}
+</style>
+
+  <!-- SCRIPTS -->
+  <script>
+    // Sticky Navbar
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        navbar.classList.add('bg-black', 'shadow-lg');
+      } else {
+        navbar.classList.remove('bg-black', 'shadow-lg');
+      }
+    });
+
+    // Mobile Menu
+    const menuBtn = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    menuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    // Fade-in Animation
+    const faders = document.querySelectorAll('.fade-in');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+
+        entry.target.classList.remove('opacity-0', 'translate-y-10');
+        entry.target.classList.add('opacity-100', 'translate-y-0');
+      });
+    }, { threshold: 0.2 });
+
+    faders.forEach(el => observer.observe(el));
+
+    // Parallax Effect
+    const heroBg = document.getElementById('hero-bg');
+
+    window.addEventListener('scroll', () => {
+      let offset = window.scrollY;
+      heroBg.style.transform = `scale(1.1) translateY(${offset * 0.3}px)`;
+    });
+  </script>
+
+
+
+
+<script>
+const boxes = document.querySelectorAll(".counter-box");
+
+boxes.forEach((box, index) => {
+
+  const countEl = box.querySelector(".count");
+  const highlight = box.querySelector(".highlight");
+  const target = +countEl.dataset.target;
+
+  // Fade in boxes
+  setTimeout(() => {
+    box.classList.add("show-box");
+  }, index * 250);
+
+  let count = 0;
+
+  const update = () => {
+    let increment = Math.max(1, (target - count) * 0.08);
+    count += increment;
+
+    if (count < target) {
+      countEl.innerText = Math.floor(count);
+      requestAnimationFrame(update);
+    } else {
+      countEl.innerText = target;
+
+      // show highlight at END
+      setTimeout(() => {
+        highlight.classList.add("show-highlight");
+        box.classList.add("glow-box");
+      }, 300);
+    }
+  };
+
+  // Start counting after fade
+  setTimeout(update, 600 + index * 250);
+
+});
+</script>
+
+<style>
+.show-box {
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+  transition: all 0.8s ease;
+}
+
+.show-highlight {
+  opacity: 1 !important;
+  transform: scale(1);
+  transition: all 0.4s ease;
+}
+
+.glow-box {
+  box-shadow: 0 0 25px rgba(255,255,255,0.15);
+}
+</style>
+
+
+</section>
+
+
+
+
+<section class="relative py-20 bg-black text-white">
+
+  <!-- Background -->
+  <div class="absolute inset-0">
+    <img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70"
+         class="w-full h-full object-cover opacity-30" />
+  </div>
+
+  <div class="relative max-w-6xl mx-auto px-6 text-center">
+
+    <!-- 🔴 TITLE -->
+    <div class="fade-up delay-1">
+      <div class="flex items-center justify-center gap-3 mb-4">
+        <span class="w-20 h-[2px] bg-red-500"></span>
+        <span class="w-3 h-3 bg-red-500 rotate-45"></span>
+        <span class="w-20 h-[2px] bg-white"></span>
+      </div>
+
+      <h2 class="text-4xl font-bold mb-4">
+        Our Hair Service Pricing
+      </h2>
+
+      <div class="flex items-center justify-center gap-3 mb-12">
+        <span class="w-20 h-[2px] bg-white"></span>
+        <span class="w-3 h-3 bg-red-500 rotate-45"></span>
+        <span class="w-20 h-[2px] bg-red-500"></span>
+      </div>
+    </div>
+
+    <!-- 🔥 SERVICES -->
+    <div class="grid md:grid-cols-3 gap-8 text-left fade-up delay-2">
+
+      <!-- BOX 1 -->
+      <div>
+        <div class="bg-gray-200 text-black text-center py-3 font-semibold mb-6">
+          Haircuts & Styling
+        </div>
+
+        <ul class="space-y-3">
+          <li class="flex justify-between border-b border-dashed pb-2"><span>Classic haircut</span><span>$25</span></li>
+          <li class="flex justify-between border-b border-dashed pb-2"><span>Fade Haircut</span><span>$20</span></li>
+          <li class="flex justify-between border-b border-dashed pb-2"><span>Scissor Cut</span><span>$15</span></li>
+          <li class="flex justify-between border-b border-dashed pb-2"><span>Buzz Cut</span><span>$65</span></li>
+          <li class="flex justify-between border-b border-dashed pb-2"><span>Undercut</span><span>$18</span></li>
+          <li class="flex justify-between border-b border-dashed pb-2"><span>Kids' Haircut</span><span>$20</span></li>
+          <li class="flex justify-between border-b border-dashed pb-2"><span>Senior Haircut</span><span>$35</span></li>
+        </ul>
+      </div>
+
+      <!-- BOX 2 -->
+      <div>
+        <div class="bg-gray-200 text-black text-center py-3 font-semibold mb-6">
+          Shaves & Beard Care
+        </div>
+
+        <ul class="space-y-3">
+          <li class="flex justify-between border-b border-dashed pb-2"><span>Hot Towel Shave</span><span>$25</span></li>
+          <li class="flex justify-between border-b border-dashed pb-2"><span>Beard Trim & Shape</span><span>$20</span></li>
+          <li class="flex justify-between border-b border-dashed pb-2"><span>Full Beard Treatment</span><span>$35</span></li>
+          <li class="flex justify-between border-b border-dashed pb-2"><span>Goatee Trim</span><span>$48</span></li>
+          <li class="flex justify-between border-b border-dashed pb-2"><span>Mustache Trim</span><span>$23</span></li>
+          <li class="flex justify-between border-b border-dashed pb-2"><span>Head Shave</span><span>$15</span></li>
+          <li class="flex justify-between border-b border-dashed pb-2"><span>Beard Dye</span><span>$30</span></li>
+        </ul>
+      </div>
+
+      <!-- BOX 3 -->
+      <div>
+        <div class="bg-gray-200 text-black text-center py-3 font-semibold mb-6">
+          Treatments & Special Services
+        </div>
+
+        <ul class="space-y-3">
+          <li class="flex justify-between border-b border-dashed pb-2"><span>Hair Wash & Scalp Massage</span><span>$25</span></li>
+          <li class="flex justify-between border-b border-dashed pb-2"><span>Hair Color</span><span>$20</span></li>
+          <li class="flex justify-between border-b border-dashed pb-2"><span>Hair Shining Treatment</span><span>$15</span></li>
+          <li class="flex justify-between border-b border-dashed pb-2"><span>Facial & Black Mask Treatment</span><span>$65</span></li>
+          <li class="flex justify-between border-b border-dashed pb-2"><span>Hair & Scalp Treatment</span><span>$18</span></li>
+          <li class="flex justify-between border-b border-dashed pb-2"><span>Hair & Scalp Treatment</span><span>$42</span></li>
+          <li class="flex justify-between border-b border-dashed pb-2"><span>Hair & Scalp Treatment</span><span>$32</span></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- 🔽 BOTTOM -->
+    <div class="mt-12 fade-up delay-3">
+      <p class="inline-block border-b border-white pb-1">
+        See Our Pricing
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<!-- 🔥 ANIMATION -->
+<style>
+  .fade-up {
+    opacity: 0;
+    transform: translateY(40px);
+    animation: fadeUp 0.8s ease forwards;
+  }
+
+  .delay-1 { animation-delay: 0.2s; }
+  .delay-2 { animation-delay: 0.8s; }
+  .delay-3 { animation-delay: 1.4s; }
+
+  @keyframes fadeUp {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+</style>
+
+<!-- PREMIUM SERVICES SECTION -->
+
+<section class="bg-black text-white py-24 px-6">
+
+  <div class="max-w-6xl mx-auto text-center">
+
+```
+<!-- TITLE -->
+<div class="fade-up delay-1">
+
+  <!-- TOP LINE -->
+  <div class="flex items-center justify-center gap-3 mb-4">
+    <span class="w-16 h-[2px] bg-red-500 line-grow"></span>
+    <span class="w-3 h-3 bg-red-500 rotate-45"></span>
+    <span class="w-16 h-[2px] bg-white line-grow delay-line"></span>
+  </div>
+
+  <h2 class="text-3xl md:text-4xl font-bold mb-4">
+    Our Premium Services
+  </h2>
+
+  <!-- BOTTOM LINE -->
+  <div class="flex items-center justify-center gap-3 mb-12">
+    <span class="w-16 h-[2px] bg-white line-grow"></span>
+    <span class="w-3 h-3 bg-red-500 rotate-45"></span>
+    <span class="w-16 h-[2px] bg-red-500 line-grow delay-line"></span>
+  </div>
+
+</div>
+
+<!-- GRID -->
+<div class="grid md:grid-cols-3 gap-8">
+
+  <!-- CARD -->
+  <div class="service-card fade-up delay-2">
+    <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9" />
+    <div class="overlay">
+      <h3>Hair Shining</h3>
+    </div>
+  </div>
+
+  <div class="service-card fade-up delay-3">
+    <img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a" />
+    <div class="overlay">
+      <h3>Kids Haircuts</h3>
+    </div>
+  </div>
+
+  <div class="service-card fade-up delay-4">
+    <img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70" />
+    <div class="overlay">
+      <h3>Haircuts</h3>
+    </div>
+  </div>
+
+  <div class="service-card fade-up delay-2">
+    <img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033" />
+    <div class="overlay">
+      <h3>Beard Trimming</h3>
+    </div>
+  </div>
+
+  <div class="service-card fade-up delay-3">
+    <img src="https://images.unsplash.com/photo-1567894340315-735d7c361db0" />
+    <div class="overlay">
+      <h3>Hair Color</h3>
+    </div>
+  </div>
+
+  <div class="service-card fade-up delay-4">
+    <img src="https://images.unsplash.com/photo-1600334129128-685c5582fd35" />
+    <div class="overlay">
+      <h3>Hair & Scalp Treatments</h3>
+    </div>
+  </div>
+
+</div>
+```
+
+  </div>
+</section>
+
+<!-- STYLES -->
+
+<style>
+
+/* FADE UP */
+.fade-up {
+  opacity: 0;
+  transform: translateY(50px);
+  transition: all 0.8s ease;
+}
+
+.fade-up.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.delay-1 { transition-delay: .2s; }
+.delay-2 { transition-delay: .4s; }
+.delay-3 { transition-delay: .6s; }
+.delay-4 { transition-delay: .8s; }
+
+/* LINE GROW */
+.line-grow {
+  transform: scaleX(0);
+  transform-origin: left;
+  animation: growLine .6s forwards;
+}
+
+.delay-line {
+  animation-delay: .4s;
+}
+
+@keyframes growLine {
+  to { transform: scaleX(1); }
+}
+
+/* CARD */
+.service-card {
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.service-card img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+}
+
+/* OVERLAY */
+.overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 20px;
+  background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+}
+
+.overlay h3 {
+  font-weight: 600;
+}
+
+/* BORDER ANIMATION */
+.service-card::before,
+.service-card::after {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 0;
+  border: 2px solid white;
+  transition: all .4s ease;
+}
+
+/* TOP RIGHT */
+.service-card::before {
+  top: 0;
+  right: 0;
+  border-left: none;
+  border-bottom: none;
+}
+
+/* BOTTOM LEFT */
+.service-card::after {
+  bottom: 0;
+  left: 0;
+  border-right: none;
+  border-top: none;
+}
+
+/* HOVER EFFECT */
+.service-card:hover::before {
+  width: 100%;
+  height: 100%;
+}
+
+.service-card:hover::after {
+  width: 100%;
+  height: 100%;
+}
+
+</style>
+
+<!-- SCRIPT -->
+
+<script>
+const elements = document.querySelectorAll(".fade-up");
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("active");
+    }
+  });
+}, { threshold: 0.2 });
+
+elements.forEach(el => observer.observe(el));
+</script>
+
+
+<section class="relative bg-black text-white py-24 overflow-hidden">
+
+  <!-- HEADER -->
+
+  <div class="max-w-6xl mx-auto px-6 flex justify-between items-center mb-10">
+
+
+<!-- LEFT TEXT -->
+<div>
+  <div class="flex items-center gap-3 mb-3">
+    <span class="line-animate w-10 h-[2px]"></span>
+    <p class="text-sm tracking-widest">Our Premium Styles</p>
+  </div>
+
+  <h2 class="text-4xl md:text-5xl font-bold">
+    Discover Our <br> Premium Styles
+  </h2>
+</div>
+
+<!-- RIGHT CONTROLS -->
+<div class="text-right">
+  <p class="mb-2">View Projects</p>
+
+  <div class="flex gap-3 justify-end">
+    <button id="prev" class="arrow-btn">❮❮</button>
+    <button id="next" class="arrow-btn">❯❯</button>
+  </div>
+</div>
+
+
+  </div>
+
+  <!-- CAROUSEL -->
+
+  <div class="overflow-hidden">
+    <div id="carousel" class="flex gap-6 px-6 transition-transform duration-500">
+
+
+  <!-- ITEM -->
+  <div class="card"><img src="https://images.unsplash.com/photo-1605497788044-5a32c7078486"></div>
+  <div class="card active"><img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1"></div>
+  <div class="card"><img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438"></div>
+  <div class="card"><img src="https://images.unsplash.com/photo-1519415943484-9fa1873496d4"></div>
+  <div class="card"><img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438"></div>
+  <div class="card"><img src="https://images.unsplash.com/photo-1519415943484-9fa1873496d4"></div>
+  <div class="card"><img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438"></div>
+  <div class="card"><img src="https://images.unsplash.com/photo-1519415943484-9fa1873496d4"></div>
+  <div class="card"><img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438"></div>
+  <div class="card"><img src="https://images.unsplash.com/photo-1519415943484-9fa1873496d4"></div>
+ 
+</div>
+
+
+  </div>
+
+</section>
+
+<style>
+
+/* LINE COLOR CHANGE */
+.line-animate {
+  background: red;
+  transition: 0.6s;
+}
+.line-animate.active {
+  background: red;
+}
+
+/* ARROWS */
+.arrow-btn {
+  border: 1px solid red;
+  padding: 6px 10px;
+  transition: 0.3s;
+}
+.arrow-btn:hover {
+  background: white;
+  color: black;
+}
+
+/* CARD */
+.card {
+  min-width: 280px;
+  height: 360px;
+  position: relative;
+  overflow: hidden;
+}
+
+.card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* BORDER ANIMATION */
+.card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0%;
+  height: 0%;
+  border-top: 2px solid rgb(255, 0, 0);
+  border-left: 2px solid red;
+  transition: 0.5s;
+}
+
+.card.active::before {
+  width: 100%;
+  height: 100%;
+}
+
+.card::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 0%;
+  height: 0%;
+  border-bottom: 2px solid white;
+  border-right: 2px solid white;
+  transition: 0.5s;
+}
+
+.card.active::after {
+  width: 100%;
+  height: 100%;
+}
+
+</style>
+
+<script>
+
+const carousel = document.getElementById("carousel");
+const next = document.getElementById("next");
+const prev = document.getElementById("prev");
+const cards = document.querySelectorAll(".card");
+const line = document.querySelector(".line-animate");
+
+let index = 0;
+const cardWidth = 300; // includes gap
+
+function updateCarousel() {
+  carousel.style.transform = `translateX(-${index * cardWidth}px)`;
+
+  cards.forEach(card => card.classList.remove("active"));
+  if(cards[index]) cards[index].classList.add("active");
+}
+
+// NEXT
+next.onclick = () => {
+  if (index < cards.length - 1) {
+    index++;
+    updateCarousel();
+  }
+};
+
+// PREV
+prev.onclick = () => {
+  if (index > 0) {
+    index--;
+    updateCarousel();
+  }
+};
+
+// LINE COLOR CHANGE ON LOAD
+setTimeout(() => {
+  line.classList.add("active");
+}, 500);
+
+</script>
+
+
+<section class="text-center px-4">
+
+  <!-- TITLE -->
+  <div class="opacity-0 animate-fadeUp delay-1">
+    <div class="flex items-center justify-center gap-4 mb-4">
+      <div class="w-16 h-[1px] bg-white"></div>
+      <div class="w-2 h-2 bg-red-500 rotate-45"></div>
+      <div class="w-16 h-[1px] bg-white"></div>
+    </div>
+
+    <h1 class="text-2xl md:text-4xl font-serif font-semibold">
+      Meet Our Hair Specialists
+    </h1>
+
+    <div class="flex items-center justify-center gap-4 mt-4">
+      <div class="w-16 h-[1px] bg-white"></div>
+      <div class="w-2 h-2 bg-red-500 rotate-45"></div>
+      <div class="w-16 h-[1px] bg-white"></div>
+    </div>
+  </div>
+
+  <!-- CARD -->
+  <div class="mt-16 opacity-0 animate-fadeUp delay-2">
+
+    <div class="group w-[260px] md:w-[320px] mx-auto">
+
+      <!-- IMAGE -->
+      <div class="relative overflow-hidden">
+        <!-- red glow -->
+        <div class="absolute inset-0 bg-red-600 opacity-0 group-hover:opacity-20 blur-2xl transition duration-500"></div>
+
+        <img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?q=80&w=800"
+             class="relative z-10 w-full object-cover transition duration-500 group-hover:scale-105" />
+      </div>
+
+     
+      
+      <div class="flex justify-center gap-4 mt-5
+            opacity-0 translate-y-6
+            group-hover:opacity-100 group-hover:translate-y-0
+            transition duration-500">
+
+  <!-- Instagram -->
+  <a href="#" class="w-10 h-10 flex items-center justify-center rounded-full border border-white text-white hover:bg-red-500 hover:border-red-500 transition">
+    <svg viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5">
+      <path d="M7.75 2C4.57 2 2 4.57 2 7.75v8.5C2 19.43 4.57 22 7.75 22h8.5C19.43 22 22 19.43 22 16.25v-8.5C22 4.57 19.43 2 16.25 2h-8.5zm0 2h8.5C18.32 4 20 5.68 20 7.75v8.5C20 18.32 18.32 20 16.25 20h-8.5C5.68 20 4 18.32 4 16.25v-8.5C4 5.68 5.68 4 7.75 4zm9.75 1.5a1.25 1.25 0 100 2.5 1.25 1.25 0 000-2.5zM12 7a5 5 0 100 10 5 5 0 000-10zm0 2a3 3 0 110 6 3 3 0 010-6z"/>
+    </svg>
+  </a>
+
+  <!-- WhatsApp -->
+  <a href="#" class="w-10 h-10 flex items-center justify-center rounded-full border border-white text-white hover:bg-red-500 hover:border-red-500 transition">
+    <svg viewBox="0 0 32 32" fill="currentColor" class="w-5 h-5">
+      <path d="M16 .396C7.163.396 0 7.56 0 16.396c0 2.89.757 5.6 2.076 7.95L.11 32l7.79-1.94A15.93 15.93 0 0016 32c8.837 0 16-7.164 16-16S24.837.396 16 .396zm0 29.2c-2.6 0-5.03-.7-7.12-1.92l-.51-.3-4.62 1.15 1.23-4.5-.33-.52A13.5 13.5 0 1129.5 16.4c0 7.46-6.04 13.5-13.5 13.5zm7.4-10.2c-.4-.2-2.3-1.13-2.65-1.25-.35-.13-.6-.2-.85.2s-.97 1.25-1.2 1.5c-.22.25-.45.28-.85.1-.4-.2-1.7-.63-3.25-2-1.2-1.08-2-2.42-2.23-2.82-.23-.4-.02-.62.18-.82.18-.18.4-.45.6-.67.2-.23.27-.38.4-.63.13-.25.07-.47-.03-.67-.1-.2-.85-2.05-1.17-2.8-.3-.75-.6-.65-.85-.66h-.73c-.25 0-.67.1-1.02.47-.35.38-1.35 1.32-1.35 3.22s1.38 3.74 1.57 4c.2.25 2.7 4.13 6.55 5.8.92.4 1.64.64 2.2.82.92.3 1.75.25 2.4.15.73-.1 2.3-.94 2.62-1.85.33-.9.33-1.67.23-1.85-.1-.18-.35-.28-.75-.47z"/>
+    </svg>
+  </a>
+
+  <!-- Facebook -->
+  <a href="#" class="w-10 h-10 flex items-center justify-center rounded-full border border-white text-white hover:bg-red-500 hover:border-red-500 transition">
+    <svg viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5">
+      <path d="M22 12a10 10 0 10-11.5 9.87v-6.99H7.9V12h2.6V9.8c0-2.57 1.53-4 3.88-4 1.12 0 2.3.2 2.3.2v2.5h-1.3c-1.28 0-1.68.8-1.68 1.62V12h2.85l-.46 2.88h-2.39v6.99A10 10 0 0022 12z"/>
+    </svg>
+  </a>
+
+</div>
+
+    <!-- TEXT -->
+    <div class="mt-6">
+      <h2 class="text-lg font-semibold">Adam Shawn</h2>
+      <p class="text-gray-400 text-sm">Senior Barber</p>
+    </div>
+
+  </div>
+
+</section>
+
+
+<section class="py-20 px-4 max-w-6xl mx-auto text-center">
+
+  <!-- TITLE -->
+  <div class="opacity-0 animate-fadeUp">
+    <div class="flex justify-center items-center gap-4 mb-4">
+      <div class="w-16 h-[1px] bg-white"></div>
+      <div class="w-2 h-2 bg-red-500 rotate-45"></div>
+      <div class="w-16 h-[1px] bg-white"></div>
+    </div>
+
+    <h1 class="text-2xl md:text-4xl font-serif font-semibold">
+      Listen What Our Clients Say
+    </h1>
+
+    <div class="flex justify-center items-center gap-4 mt-4">
+      <div class="w-16 h-[1px] bg-white"></div>
+      <div class="w-2 h-2 bg-red-500 rotate-45"></div>
+      <div class="w-16 h-[1px] bg-white"></div>
+    </div>
+  </div>
+
+  <!-- TESTIMONIAL CARD -->
+  <div class="mt-16 relative border-2 border-red-500 hover:border-white">
+
+    <!-- ARROWS -->
+    <button onclick="prev()" class="absolute left-0 top-1/2 -translate-y-1/2 border border-gray-600 w-10 h-10 rounded-full flex items-center justify-center hover:bg-red-500 transition">
+      ❮
+    </button>
+
+    <button onclick="next()" class="absolute right-0 top-1/2 -translate-y-1/2 border border-gray-600 w-10 h-10 rounded-full flex items-center justify-center hover:bg-red-500 transition">
+      ❯
+    </button>
+
+    <!-- CARD -->
+    <div id="card" class="border border-gray-700 p-6 md:p-10 flex flex-col md:flex-row items-center gap-8 transition duration-500">
+
+      <!-- IMAGE -->
+      <img id="image" src="https://randomuser.me/api/portraits/men/32.jpg"
+           class="w-40 h-40 md:w-60 md:h-60 rounded-full object-cover shadow-lg" />
+
+      <!-- TEXT -->
+      <div class="text-left max-w-xl">
+        <h2 id="title" class="text-xl md:text-2xl font-semibold mb-3">
+          “An amazing service”
+        </h2>
+
+        <p id="desc" class="text-gray-400 text-sm md:text-base mb-4">
+          Lorem ipsum dolor sit amet consectetur adipisicing elit. 
+          Quibusdam, voluptas. Excellent service and friendly staff.
+        </p>
+
+        <h3 id="name" class="text-red-500 font-semibold">John Carter</h3>
+        <p id="role" class="text-gray-400 text-sm">VP of Marketing</p>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- USERS -->
+  <div class="flex flex-wrap justify-center gap-8 mt-10">
+
+    <div onclick="setUser(0)" class="cursor-pointer text-center user active-user">
+      <img src="https://randomuser.me/api/portraits/men/32.jpg" class="w-14 h-14 rounded-full mx-auto mb-2"/>
+      <p class="text-sm">John Carter</p>
+    </div>
+
+    <div onclick="setUser(1)" class="cursor-pointer text-center user">
+      <img src="https://randomuser.me/api/portraits/women/44.jpg" class="w-14 h-14 rounded-full mx-auto mb-2"/>
+      <p class="text-sm">Sophie Moore</p>
+    </div>
+
+    <div onclick="setUser(2)" class="cursor-pointer text-center user">
+      <img src="https://randomuser.me/api/portraits/men/55.jpg" class="w-14 h-14 rounded-full mx-auto mb-2"/>
+      <p class="text-sm">Matt Cannon</p>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- SECTION -->
+<section class="relative py-20 px-6 overflow-hidden">
+
+  <!-- BACKGROUND IMAGE -->
+  <div class="absolute inset-0">
+    <img 
+      src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?q=80&w=1974&auto=format&fit=crop" 
+      class="w-full h-full object-cover blur-sm scale-110"
+    />
+    
+    <!-- DARK OVERLAY -->
+    <div class="absolute inset-0 bg-black/80"></div>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="relative max-w-6xl mx-auto">
+
+    <!-- Title -->
+    <div class="text-center mb-16">
+      <div class="flex items-center justify-center gap-3 mb-3">
+        <span class="h-[1px] w-16 bg-red-500"></span>
+        <span class="w-2 h-2 bg-red-500 rotate-45"></span>
+        <span class="h-[1px] w-16 bg-red-500"></span>
+      </div>
+
+ <h2 class="text-3xl md:text-4xl font-semibold tracking-wide">
+      Frequently Asked Questions
+    </h2>
+
+    <div class="flex items-center justify-center gap-3 mt-3">
+      <span class="h-[1px] w-16 bg-red-500"></span>
+      <span class="w-2 h-2 bg-red-500 rotate-45"></span>
+      <span class="h-[1px] w-16 bg-red-500"></span>
+    </div>
+  </div>
+
+  <!-- FAQ GRID -->
+  <div class="grid md:grid-cols-2 gap-10">
+
+    <!-- FAQ ITEM -->
+    <div class="faq-item border-b border-white/40 pb-4 cursor-pointer transition-all duration-300">
+      <div class="flex justify-between items-center">
+        <p>How do I book an appointment at Barberz?</p>
+        <span class="text-2xl transition-transform duration-300">+</span>
+      </div>
+      <div class="faq-content max-h-0 overflow-hidden transition-all duration-500 text-sm text-gray-300 mt-2">
+        You can book online or walk in anytime.
+      </div>
+    </div>
+
+    <div class="faq-item border-b border-white/40 pb-4 cursor-pointer transition-all duration-300">
+      <div class="flex justify-between items-center">
+        <p>Do you offer services for children?</p>
+        <span class="text-2xl transition-transform duration-300">+</span>
+      </div>
+      <div class="faq-content max-h-0 overflow-hidden transition-all duration-500 text-sm text-gray-300 mt-2">
+        Yes, we provide haircuts for all ages.
+      </div>
+    </div>
+
+    <div class="faq-item border-b border-white/40 pb-4 cursor-pointer transition-all duration-300">
+      <div class="flex justify-between items-center">
+        <p>What services do you offer?</p>
+        <span class="text-2xl">+</span>
+      </div>
+      <div class="faq-content max-h-0 overflow-hidden transition-all duration-500 text-sm text-gray-300 mt-2">
+        Haircuts, beard trims, styling, and more.
+      </div>
+    </div>
+
+    <div class="faq-item border-b border-white/40 pb-4 cursor-pointer transition-all duration-300">
+      <div class="flex justify-between items-center">
+        <p>What payment methods do you accept?</p>
+        <span class="text-2xl">+</span>
+      </div>
+      <div class="faq-content max-h-0 overflow-hidden transition-all duration-500 text-sm text-gray-300 mt-2">
+        We accept cash, cards, and transfers.
+      </div>
+    </div>
+
+    <div class="faq-item border-b border-white/40 pb-4 cursor-pointer transition-all duration-300">
+      <div class="flex justify-between items-center">
+        <p>Can I walk in or do I need appointment?</p>
+        <span class="text-2xl">+</span>
+      </div>
+      <div class="faq-content max-h-0 overflow-hidden transition-all duration-500 text-sm text-gray-300 mt-2">
+        Walk-ins are welcome, but booking is better.
+      </div>
+    </div>
+
+    <div class="faq-item border-b border-white/40 pb-4 cursor-pointer transition-all duration-300">
+      <div class="flex justify-between items-center">
+        <p>Can I purchase gift certificates?</p>
+        <span class="text-2xl">+</span>
+      </div>
+      <div class="faq-content max-h-0 overflow-hidden transition-all duration-500 text-sm text-gray-300 mt-2">
+        Yes, gift cards are available in-store.
+      </div>
+    </div>
+
+
+  </div>
+</section>
+
+<script>
+  const items = document.querySelectorAll(".faq-item");
+
+  items.forEach(item => {
+    item.addEventListener("click", () => {
+      const content = item.querySelector(".faq-content");
+      const icon = item.querySelector("span");
+
+      const isOpen = content.style.maxHeight;
+
+      document.querySelectorAll(".faq-content").forEach(c => c.style.maxHeight = null);
+      document.querySelectorAll(".faq-item").forEach(i => {
+        i.classList.remove("border-red-500");
+        i.classList.add("border-white/40");
+        i.querySelector("span").textContent = "+";
+      });
+
+      if (!isOpen) {
+        content.style.maxHeight = content.scrollHeight + "px";
+        icon.textContent = "−";
+
+        item.classList.remove("border-white/40");
+        item.classList.add("border-red-500");
+      }
+    });
+  });
+</script>
+
+<section class="relative py-5 px-6 overflow-hidden">
+
+  <!-- BACKGROUND -->
+  <div class="absolute inset-0 -z-10">
+    <img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?q=80&w=1974&auto=format&fit=crop"
+         class="w-full h-full object-cover"/>
+    <div class="absolute inset-0 bg-black/90"></div>
+  </div>
+
+  <div class="max-w-7xl mx-auto">
+
+    <!-- HEADER -->
+    <div class="text-center mb-16">
+      <h2 class="text-3xl md:text-4xl tracking-[0.2em] font-semibold">
+        10% MEMBER DISCOUNT
+      </h2>
+
+      <!-- EMAIL BAR -->
+      <div class="mt-8 max-w-lg mx-auto group cursor-pointer">
+        <div class="flex justify-between items-center border-b border-white/30 pb-3 group-hover:border-red-500">
+          <span class="text-gray-400 group-hover:text-white">
+            example@gmail.com
+          </span>
+
+          <span class="group-hover:translate-x-1 group-hover:text-red-500">
+            ▶
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- GRID -->
+    <div class="grid md:grid-cols-4 gap-12">
+
+      <!-- BRAND -->
+      <div>
+        <h3 class="text-xl font-semibold mb-5 tracking-wide">BARBERZ</h3>
+
+        <p class=" text-sm leading-relaxed mb-8  text-white">
+          Premium grooming experience designed for modern men.
+          Clean cuts, sharp looks, and timeless style.
+        </p>
+
+        <!-- CONTACT CARDS -->
+        <div class="space-y-4">
+
+          <div class="group border border-white-200 p-4 hover:border-red-500 hover:bg-white/5 cursor-pointer">
+            <p class="text-xs text-gray-400">EMAIL</p>
+            <p class="mt-1">nx@company.com</p>
+          </div>
+
+          <div class="group border border-white-200 p-4 hover:border-red-500 hover:bg-white/5 cursor-pointer">
+            <p class="text-xs text-gray-400">PHONE</p>
+            <p class="mt-1">(414) 687 - 5892</p>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- MENU -->
+      <div>
+        <h4 class="mb-6 font-semibold tracking-wide">Menu</h4>
+
+       <ul class="space-y-4   text-white">
+
+  <li class="group cursor-pointer flex items-center gap-3">
+    <span class="w-0 h-[1px] bg-red-500 group-hover:w-6 transition-all"></span>
+    <span class="group-hover:text-red-500">Home</span>
+  </li>
+
+  <li class="group cursor-pointer flex items-center gap-3">
+    <span class="w-0 h-[1px] bg-red-500 group-hover:w-6 transition-all"></span>
+    <span class="group-hover:text-red-500">About Us</span>
+  </li>
+
+  <li class="group cursor-pointer flex items-center gap-3">
+    <span class="w-0 h-[1px] bg-red-500 group-hover:w-6 transition-all"></span>
+    <span class="group-hover:text-red-500"> Services</span>
+  </li>
+  <li class="group cursor-pointer flex items-center gap-3">
+    <span class="w-0 h-[1px] bg-red-500 group-hover:w-6 transition-all"></span>
+    <span class="group-hover:text-red-500">Styles</span>
+  </li>
+
+</ul>
+      </div>
+
+      <!-- DETAILS -->
+      <div>
+        <h4 class="mb-6 font-semibold tracking-wide">Details Pages</h4>
+
+        <ul class="space-y-4  text-white">
+
+          <li class="group flex items-center gap-3 cursor-pointer">
+            <span class="w-0 h-[1px] bg-red-500 group-hover:w-6"></span>
+            <span class="group-hover:text-white">Service Details</span>
+          </li>
+
+          <li class="group flex items-center gap-3 cursor-pointer">
+            <span class="w-0 h-[1px] bg-red-500 group-hover:w-6"></span>
+            <span class="group-hover:text-white">Style Details</span>
+          </li>
+
+          <li class="group flex items-center gap-3 cursor-pointer">
+            <span class="w-0 h-[1px] bg-red-500 group-hover:w-6"></span>
+            <span class="group-hover:text-white">Product Details</span>
+          </li>
+
+          <li class="group flex items-center gap-3 cursor-pointer">
+            <span class="w-0 h-[1px] bg-red-500 group-hover:w-6"></span>
+            <span class="group-hover:text-white">Barber Details</span>
+          </li>
+
+        </ul>
+      </div>
+
+      <!-- HOURS -->
+      <div>
+        <h4 class="mb-6 font-semibold tracking-wide">Opening Hours</h4>
+
+        <div class="space-y-3 text-sm  text-white">
+
+          <!-- ROW -->
+          <div class="group flex justify-between border-b border-white pb-2 hover:border-red-500 cursor-pointer">
+            <span class="text-gray-400 group-hover:text-white  text-white">MON</span>
+            <span>09:00 - 19:00</span>
+          </div>
+
+          <div class="group flex justify-between border-b border-white pb-2 hover:border-red-500 cursor-pointer">
+            <span class="text-gray-400 group-hover:text-white  text-white">TUE</span>
+            <span>09:00 - 19:00</span>
+          </div>
+
+          <div class="group flex justify-between border-b border-white pb-2 hover:border-red-500 cursor-pointer">
+            <span class="text-gray-400 group-hover:text-white text-white ">WED</span>
+            <span>09:00 - 19:00</span>
+          </div>
+
+          <div class="group flex justify-between border-b border-white pb-2 hover:border-red-500 cursor-pointer">
+            <span class="text-gray-400 group-hover:text-white text-white">THU</span>
+            <span>09:00 - 19:00</span>
+          </div>
+
+          <div class="group flex justify-between border-b border-white pb-2 hover:border-red-500 cursor-pointer">
+            <span class="text-gray-400 group-hover:text-white text-white">FRI</span>
+            <span>09:00 - 19:00</span>
+          </div>
+
+          <div class="flex justify-between border-b border-white pb-2">
+            <span>SAT</span>
+            <span class="text-red-500">CLOSED</span>
+          </div>
+
+          <div class="flex justify-between border-b border-white pb-2">
+            <span>SUN</span>
+            <span class="text-red-500">CLOSED</span>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+ 
+
+<div class="text-center py-16">
+
+  <h2 class="text-2xl md:text-3xl mb-10 tracking-wide">
+    Connect With Me 🌐
+  </h2>
+
+  <div class="flex justify-center flex-wrap gap-6">
+
+    <!-- ICON ITEM -->
+    <a href="https://instagram.com/yourusername" target="_blank"
+       class="group w-14 h-14 flex items-center justify-center 
+       border border-white/30 rounded-full
+       hover:border-red-500 active:border-red-500
+       hover:bg-white/5 active:bg-white/5
+       transition active:scale-95">
+
+      <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/instagram.svg"
+           class="w-6 h-6 invert opacity-80 
+           group-hover:opacity-100 group-hover:scale-110 
+           group-active:scale-110 transition">
+    </a>
+
+    <!-- TIKTOK -->
+    <a href="https://www.tiktok.com/@hairbyfave14?_r=1&_t=ZS-95L8d2zpNSs" target="_blank"
+       class="group w-14 h-14 flex items-center justify-center 
+       border border-white/30 rounded-full
+       hover:border-red-500 active:border-red-500
+       hover:bg-white/5 active:bg-white/5
+       transition active:scale-95">
+
+      <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/tiktok.svg"
+           class="w-6 h-6 invert opacity-80 
+           group-hover:opacity-100 group-hover:scale-110 
+           group-active:scale-110 transition">
+    </a>
+
+    <!-- FACEBOOK -->
+    <a href="https://www.facebook.com/share/1NNARuwAYB/?mibextid=wwXIfr" target="_blank"
+       class="group w-14 h-14 flex items-center justify-center 
+       border border-white/30 rounded-full
+       hover:border-red-500 active:border-red-500
+       hover:bg-white/5 active:bg-white/5
+       transition active:scale-95">
+
+      <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/facebook.svg"
+           class="w-6 h-6 invert opacity-80 
+           group-hover:opacity-100 group-hover:scale-110 
+           group-active:scale-110 transition">
+    </a>
+
+    <!-- WHATSAPP -->
+    <a href="https://wa.me/2349160775381" target="_blank"
+       class="group w-14 h-14 flex items-center justify-center 
+       border border-white/30 rounded-full
+       hover:border-red-500 active:border-red-500
+       hover:bg-white/5 active:bg-white/5
+       transition active:scale-95">
+
+      <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/whatsapp.svg"
+           class="w-6 h-6 invert opacity-80 
+           group-hover:opacity-100 group-hover:scale-110 
+           group-active:scale-110 transition">
+    </a>
+
+  </div>
+
+</div>
+
+    <hr class="bg-red-200 hover:red-500">
+    <!-- FOOT -->
+    <div class="mt-1 pt-1 text-center text-white-500 font-bold">
+      © 2026 Barberz. Crafted for premium experience. <a href="" class="text-red-500 " style="text-decoration: underline;">BY JEFF TECH</a>
+    </div>
+
+  </div>
+
+</section>
+<style>
+    /* smoother feel */
+    * {
+      transition: all 0.1s ease;
+    }
+  </style>
+
+
+</body>
+</html>
